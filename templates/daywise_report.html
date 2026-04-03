@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}Daywise Report{% endblock %}
+
+ {% block content %}
+
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Daywise Report</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            padding: 20px;
+        }
+
+        .filter-box {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0px 3px 8px rgba(0,0,0,0.1);
+        }
+
+        input, select {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 8px 15px;
+            background: #764ba2;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0px 3px 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #764ba2;
+            color: white;
+            cursor: pointer;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        tr:hover {
+            background: #e6f2ff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="filter-box">
+   <div class="filter-box">
+    <form method="POST">
+        <label>From:</label>
+        <input type="date" name="from_date">
+        <button type="submit">Get Data</button>
+    </form>
+</div>
+
+{% if creation_dockets_summary %}
+<h2 style="text-align:center">
+    {{ creation_dockets_summary.date }} Creation Docket summary
+</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Total Dockets Creation</th>
+            <th>Services</th>
+            <th>Psuedowires</th>
+            <th>LSPs</th>
+            <th>DLs</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>{{ creation_dockets_summary.date }}</td>
+            <td>{{ creation_dockets_summary.total_creation_dockets }}</td>
+            <td>{{ creation_dockets_summary.total_creation_services }}</td>
+            <td>{{ creation_dockets_summary.total_creation_psuedowires }}</td>
+            <td>{{ creation_dockets_summary.total_creation_lsps }}</td>
+            <td>{{ creation_dockets_summary.total_creation_dls }}</td>
+        </tr>
+    </tbody>
+</table>
+{% endif %}
+
+
+{% if operation_dockets_summary %}
+<h2 style="text-align:center">
+    {{ operation_dockets_summary.date }} OPERATION Docket summary
+</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Total Dockets OPERATION</th>
+            <th>Services</th>
+            <th>Psuedowires</th>
+            <th>LSPs</th>
+            <th>DLs</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>{{ operation_dockets_summary.date }}</td>
+            <td>{{ operation_dockets_summary.total_operation_dockets }}</td>
+            <td>{{ operation_dockets_summary.total_operation_services }}</td>
+            <td>{{ operation_dockets_summary.total_operation_psuedowires }}</td>
+            <td>{{ operation_dockets_summary.total_operation_lsps }}</td>
+            <td>{{ operation_dockets_summary.total_operation_dls }}</td>
+        </tr>
+    </tbody>
+</table>
+{% endif %}
+
+
+    {% endblock %}

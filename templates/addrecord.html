@@ -1,0 +1,136 @@
+
+
+
+
+
+
+
+ {% extends 'base.html' %}
+
+{% block title %}Add Record{% endblock %}
+
+{% block content %}
+
+<style>
+    .form-container {
+        max-width: 500px;
+        margin: 40px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .form-container h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        border-color: #667eea;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border: none;
+        color: white;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-submit:hover {
+        opacity: 0.9;
+    }
+</style>
+
+
+
+<div class="form-container">
+    <h2>Add Record</h2>
+
+
+<form  method="POST">
+
+    <div class="form-group">
+        <label>Docket ID</label>
+        <input type="Number" name="docket_id" required>
+    </div>
+
+    <div class="form-group">
+        <label>DOCKET TYPE</label>
+        <select name="docket_type">
+            <option value="">Select</option>
+            <option>OPERATION</option>
+            <option>CREATION</option>
+            
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Number of Services</label>
+        <input type="Number" name="services" required>
+    </div>
+
+    <div class="form-group">
+        <label>Number of Psuedowires</label>
+        <input type="Number" name="psuedowires" required>
+    </div>
+
+    <div class="form-group">
+        <label>Number of LSPs</label>
+        <input type="Number" name="lsps" required>
+    </div>
+
+    <div class="form-group">
+        <label>Number of DLs</label>
+        <input type="Number" name="dls" required>
+    </div>
+
+    
+
+    
+
+    <div class="form-group">
+        <label>REMARKS</label>
+        <textarea name="remarks" rows="4"></textarea>
+    </div>
+
+    <button type="submit" class="btn-submit">Submit</button>
+
+</form>
+
+
+</div>
+
+
+
+
+ {% endblock %}

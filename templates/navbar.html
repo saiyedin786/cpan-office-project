@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beautiful Navbar</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+        background: #f4f6f9;
+    }
+
+    /* Navbar */
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        
+        background: #764ba2;
+        color: white;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .logo {
+        font-size: 24px;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+
+    .nav-links {
+        display: flex;
+        list-style: none;
+    }
+
+    .nav-links li {
+        margin: 0 15px;
+        position: relative;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: white;
+        font-size: 16px;
+        transition: 0.3s;
+        padding: 5px;
+    }
+
+    /* Underline hover effect */
+    .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -5px;
+        width: 0%;
+        height: 2px;
+        background: white;
+        transition: 0.3s;
+    }
+
+    .nav-links a:hover::after {
+        width: 100%;
+    }
+
+    /* Right side button */
+    .nav-btn {
+        padding: 8px 18px;
+        border-radius: 20px;
+        border: none;
+        background: white;
+        color: #764ba2;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .nav-btn:hover {
+        background: #f1f1f1;
+        transform: scale(1.05);
+    }
+
+    /* Mobile Menu */
+    .menu-toggle {
+        display: none;
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+        .nav-links {
+            position: absolute;
+            top: 70px;
+            right: 0;
+            background: #764ba2;
+            width: 100%;
+            flex-direction: column;
+            text-align: center;
+            display: none;
+        }
+
+        .nav-links li {
+            margin: 15px 0;
+        }
+
+        .nav-links.active {
+            display: flex;
+        }
+
+        .menu-toggle {
+            display: block;
+        }
+    }
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">CPAN</div>
+
+
+<ul class="nav-links" id="navLinks">
+    <li><a href="/dashboard">Dashboard</a></li>
+    <li><a href="/daywise">Daywise Report</a></li>
+    <li><a href="/addrecord">Add Record</a></li>
+    <li><a href="#">Path finder</a></li>
+    <li><a href="#">Contact</a></li>
+</ul>
+
+<a class="nav-btn" href="/logout">Logout</a>
+
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+
+</nav>
+
+<script>
+    function toggleMenu() {
+        document.getElementById("navLinks").classList.toggle("active");
+    }
+</script>
+
+</body>
+</html>

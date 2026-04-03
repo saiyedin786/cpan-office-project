@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+ {% block content %}
+
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Docket Report</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            padding: 20px;
+        }
+
+        .filter-box {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0px 3px 8px rgba(0,0,0,0.1);
+        }
+
+        input, select {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 8px 15px;
+            background: #764ba2;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0px 3px 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #764ba2;
+            color: white;
+            cursor: pointer;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        tr:hover {
+            background: #e6f2ff;
+        }
+    </style>
+</head>
+<body>
+   
+<h4 style="margin:10px">Welcome {{ session['user'] }}</h4>
+<div class="filter-box">
+    <form method="POST">
+        <label>From:</label>
+        <input type="date" name="from_date">
+
+        <label>To:</label>
+        <input type="date" name="to_date">
+
+      
+
+        <button type="submit">Get Data</button>
+    </form>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th onclick="sortTable(0)">Docket ID ⬍</th>
+            <th onclick="sortTable(1)">Type ⬍</th>
+            <th onclick="sortTable(2)">Services ⬍</th>
+            <th onclick="sortTable(3)">Psuedowires ⬍</th>
+            <th onclick="sortTable(4)">LSPs ⬍</th>
+            <th onclick="sortTable(5)">DLs ⬍</th>
+            <th onclick="sortTable(6)">Remarks ⬍</th>
+            <th onclick="sortTable(7)">Date ⬍</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for row in data %}
+        <tr>
+            <td>{{ row.docket_id }}</td>
+            <td>{{ row.docket_type }}</td>
+            <td>{{ row.services }}</td>
+            <td>{{ row.psuedowires }}</td>
+            <td>{{ row.lsps }}</td>
+            <td>{{ row.dls }}</td>
+            <td>{{ row.remarks }}</td>
+            <td>{{ row.created_at.strftime("%Y-%m-%d %H:%M:%S") }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<script>
+let sortDirection = true;
+
+function sortTable(columnIndex) {
+    const tbody = document.querySelector("tbody"); // ✅ only body
+    const rows = Array.from(tbody.querySelectorAll("tr"));
+
+    sortDirection = !sortDirection;
+
+    rows.sort((a, b) => {
+        let valA = a.cells[columnIndex].innerText.trim();
+        let valB = b.cells[columnIndex].innerText.trim();
+
+        // Number sort
+        if (!isNaN(valA) && !isNaN(valB)) {
+            return sortDirection ? valA - valB : valB - valA;
+        }
+
+        // Date sort
+        let dateA = new Date(valA);
+        let dateB = new Date(valB);
+        if (!isNaN(dateA) && !isNaN(dateB)) {
+            return sortDirection ? dateA - dateB : dateB - dateA;
+        }
+
+        // String sort
+        return sortDirection
+            ? valA.localeCompare(valB)
+            : valB.localeCompare(valA);
+    });
+
+    rows.forEach(row => tbody.appendChild(row));
+}
+</script>
+</body>
+</html>
+
+    {% endblock %}
